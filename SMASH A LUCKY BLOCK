@@ -1,0 +1,155 @@
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local player = Players.LocalPlayer
+local remote = ReplicatedStorage:WaitForChild("GameControl")
+
+local gui = script.Parent
+
+--------------------------------------------------
+-- MAIN FRAME
+--------------------------------------------------
+
+local main = Instance.new("Frame")
+main.Name = "MainFrame"
+main.Size = UDim2.fromOffset(240, 300)
+main.Position = UDim2.new(0, 20, 0.5, -150)
+main.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
+main.BorderSizePixel = 0
+main.Parent = gui
+
+local corner = Instance.new("UICorner")
+corner.CornerRadius = UDim.new(0, 15)
+corner.Parent = main
+
+
+--------------------------------------------------
+-- TITLE
+--------------------------------------------------
+
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1, 0, 0, 50)
+title.BackgroundTransparency = 1
+title.Text = "🍀 LUCKY BLOCK"
+title.TextColor3 = Color3.fromRGB(255, 255, 255)
+title.TextScaled = true
+title.Font = Enum.Font.GothamBold
+title.Parent = main
+
+
+--------------------------------------------------
+-- BUTTON CREATOR
+--------------------------------------------------
+
+local function createButton(text, position)
+
+	local button = Instance.new("TextButton")
+
+	button.Size = UDim2.new(1, -30, 0, 45)
+	button.Position = position
+
+	button.BackgroundColor3 = Color3.fromRGB(55, 55, 55)
+	button.TextColor3 = Color3.fromRGB(255, 255, 255)
+
+	button.Text = text
+	button.TextScaled = true
+	button.Font = Enum.Font.GothamBold
+
+	button.AutoButtonColor = true
+
+	button.Parent = main
+
+	local corner = Instance.new("UICorner")
+	corner.CornerRadius = UDim.new(0, 10)
+	corner.Parent = button
+
+	return button
+end
+
+
+--------------------------------------------------
+-- BASE BUTTONS
+--------------------------------------------------
+
+local base1 = createButton(
+	"🏠 TELEPORT BASE 1",
+	UDim2.new(0, 15, 0, 60)
+)
+
+local base2 = createButton(
+	"🏠 TELEPORT BASE 2",
+	UDim2.new(0, 15, 0, 115)
+)
+
+local base3 = createButton(
+	"🏠 TELEPORT BASE 3",
+	UDim2.new(0, 15, 0, 170)
+)
+
+
+--------------------------------------------------
+-- TRAIN BUTTON
+--------------------------------------------------
+
+local trainButton = createButton(
+	"🚂 TRAIN ×2: OFF",
+	UDim2.new(0, 15, 0, 225)
+)
+
+local trainEnabled = false
+
+
+--------------------------------------------------
+-- BUTTON EVENTS
+--------------------------------------------------
+
+base1.MouseButton1Click:Connect(function()
+
+	remote:FireServer(
+		"Teleport",
+		"Base1"
+	)
+
+end)
+
+
+base2.MouseButton1Click:Connect(function()
+
+	remote:FireServer(
+		"Teleport",
+		"Base2"
+	)
+
+end)
+
+
+base3.MouseButton1Click:Connect(function()
+
+	remote:FireServer(
+		"Teleport",
+		"Base3"
+	)
+
+end)
+
+
+trainButton.MouseButton1Click:Connect(function()
+
+	trainEnabled = not trainEnabled
+
+	if trainEnabled then
+
+		trainButton.Text = "🚂 TRAIN ×2: ON"
+
+	else
+
+		trainButton.Text = "🚂 TRAIN ×2: OFF"
+
+	end
+
+	remote:FireServer(
+		"TrainX2",
+		trainEnabled
+	)
+
+end)
